@@ -1,0 +1,63 @@
+/* Procedures Panel Styling */
+.procedures-panel {
+  margin-bottom: 0;
+}
+
+/* Procedures Form Layout */
+.procedure-form {
+  margin-top: 8px;
+}
+
+/* Procedure Entry Layout */
+.procedure-entry {
+  display: grid;
+  grid-template-columns: 1fr 160px 90px 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Adjust Field Widths */
+.procedure-entry mat-form-field {
+  width: 100%;
+}
+
+.procedure-entry .procedure-field {
+  min-width: 150px;
+}
+
+.procedure-entry .date-performed-field {
+  min-width: 150px;
+}
+
+/* Ensure Note button has a base width */
+.procedure-entry .note-button {
+  min-width: 80px;
+}
+
+/* Reduce Delete Button Size */
+.procedure-entry .delete-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+}
+
+.procedure-entry > .note-button {
+  position: relative;
+  top: -10px;
+}
+
+.procedure-entry > .delete-button {
+  position: relative;
+  top: -15px;
+}
+
+/* Full-Width Note Field */
+.full-width-note {
+  grid-column: 1 / -1;
+  display: grid;
+}
+
+/* “No Note” state color */
+.note-button.no-note {
+  color: #424242;
+}

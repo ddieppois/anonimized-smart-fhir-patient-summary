@@ -1,0 +1,32 @@
+<mat-expansion-panel class="clinical-status-panel" [expanded]="true">
+  <!-- Expansion Panel Header -->
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      CURRENT CLINICAL STATUS
+      <button mat-icon-button class="info-button" type="button" (click)="toggleDescription($event)">
+        <mat-icon>info</mat-icon>
+      </button>
+    </mat-panel-title>
+    <mat-panel-description *ngIf="showDescription" class="description">
+      Overview of current condition, recent changes, treatments, and care provided.
+      Provides the 'why' a patient summary is needed.
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <!-- Clinical Status Form -->
+  <div [formGroup]="clinicalStatusFormGroup" class="clinical-status-form">
+    <!-- Notes Field with Yellow Styling -->
+    <div class="note-field">
+      <label for="notes">Notes</label>
+
+      <mat-form-field appearance="fill" class="textarea-yellow">
+      <textarea
+        matInput
+        id="notes"
+        cdkTextareaAutosize
+        formControlName="note"
+      ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+</mat-expansion-panel>

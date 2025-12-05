@@ -1,0 +1,41 @@
+<mat-expansion-panel class="social-history-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      SOCIAL HISTORY
+      <button mat-icon-button class="info-button" type="button" (click)="toggleSocialHistoryInfo($event)" matTooltip="Click for more information about social history.">
+        <mat-icon>info</mat-icon>
+      </button>
+    </mat-panel-title>
+    <mat-panel-description *ngIf="showSocialHistoryInfo" class="description">
+      Currently only specifications support Tobacco and Alcohol use. Free text content can include lifestyle risk factors or considerations to support care (e.g., living situations, occupation, community supports, use of other substances, etc.).
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <form [formGroup]="socialHistoryForm" class="social-history-form">
+    <mat-form-field class="form-field" matTooltip="Enter smoking details.">
+      <mat-label>Smoking</mat-label>
+      <textarea matInput cdkTextareaAutosize formControlName="smoking"></textarea>
+    </mat-form-field>
+
+    <mat-form-field class="form-field" matTooltip="Enter alcohol use details (ETOH).">
+      <mat-label>Alcohol Use</mat-label>
+      <textarea matInput cdkTextareaAutosize formControlName="etoh"></textarea>
+    </mat-form-field>
+
+    <div class="note-field full-width-note">
+      <label for="social-risksNote">Risks Notes</label>
+      <mat-form-field
+        appearance="fill"
+        class="textarea-yellow"
+        matTooltip="Add or view additional risk notes."
+      >
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      id="social-risksNote"
+      formControlName="risksNote"
+    ></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-expansion-panel>

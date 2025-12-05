@@ -1,0 +1,56 @@
+/* App Header Styles */
+.che-toolbar {
+  /* Top row: logo + title */
+  .toolbar-top {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 56px;
+
+    .logo {
+      height: 67.61px;
+      width: 161px;
+      margin-right: 16px;
+    }
+
+    .title {
+      border-left: 2px solid rgba(0, 0, 0, 0.3);
+      padding-left: 16px;
+      margin-left: 16px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .spacer {
+      flex: 1 1 auto;
+    }
+  }
+
+  /* Bottom row: patient name + metadata */
+  .toolbar-bottom {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 56px;
+    background-color: #e8e8e8 !important;
+
+    .patient-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-right: 8%;
+    }
+
+    .info-container {
+      display: flex;
+
+      .info {
+        margin-right: 32px;
+        font-size: 0.95rem;
+
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+  }
+}

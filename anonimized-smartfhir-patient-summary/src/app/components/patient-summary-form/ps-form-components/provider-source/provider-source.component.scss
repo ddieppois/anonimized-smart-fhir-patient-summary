@@ -1,0 +1,44 @@
+.provider-panel {
+  /* Optional panel-level styling */
+}
+
+/* Provider Form Grid Layout */
+.provider-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // 3 equal-width columns by default
+  grid-gap: 8px;                       // Space between fields
+  margin-top: 8px;                     // Spacing above the form
+
+  /* Address Layout: we override columns here to match the patient layout exactly */
+  .address-layout {
+    grid-column: 1 / -1; /* Span the entire width of the parent 3-column grid */
+    display: grid;
+    grid-gap: 8px;
+    grid-template-columns: repeat(3, 1fr); /* Same 3 columns as the patient address */
+
+    /* Row 1: Address line (2 columns), City (1 column) */
+    .address-line {
+      grid-column: 1 / span 2;
+    }
+    .city {
+      grid-column: 3;
+    }
+
+    /* Row 2: Province (col 1), Postal Code (col 2), Country (col 3) */
+    .province {
+      grid-column: 1;
+    }
+    .postal-code {
+      grid-column: 2;
+    }
+    .country {
+      grid-column: 3;
+    }
+  }
+
+  /* Force elements with .full-width to span all 3 columns */
+  .note-field.full-width {
+    grid-column: 1 / -1;
+  }
+
+}

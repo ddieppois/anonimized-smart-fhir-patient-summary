@@ -1,0 +1,21 @@
+<mat-expansion-panel class="family-history-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      FAMILY HISTORY
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="familyHistoryFormGroup" class="family-history-form">
+    <div class="note-field full-width-note">
+      <label for="family-notes">Notes</label>
+      <mat-form-field appearance="fill" class="textarea-yellow" matTooltip="Add any family history details">
+      <textarea
+        matInput
+        id="family-notes"
+        cdkTextareaAutosize
+        formControlName="notes"
+      ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+</mat-expansion-panel>

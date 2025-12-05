@@ -1,0 +1,17 @@
+/* Social History Panel */
+.social-history-panel {
+  margin-bottom: 0; /* Remove bottom margin to eliminate gap between sections */
+}
+
+/* Social History Form Layout */
+.social-history-form {
+  margin-top: 8px; /* Add space between title and the first row of fields */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Three-column layout */
+  grid-gap: 8px; /* Space between the fields */
+}
+
+.full-width-note {
+  grid-column: 1 / -1; /* Span the note field across all columns */
+  display: grid;
+}

@@ -1,0 +1,76 @@
+<app-form-header
+  *ngIf="showHeader"
+  [patientFullName]="patientFullName"
+  [patientPhn]="patientPhn"
+  [age]="computedAge"
+  [dob]="patientDemographicData?.dob"
+  [gender]="patientDemographicData?.gender"
+  (generatePdf)="generatePdf($event)"
+  (loadTestPatient)="loadTestPatientData()"
+  (openSearchDialog)="openSearchDialog()">
+</app-form-header>
+
+<div class="form-title-row">
+  <h2 class="form-title">PATIENT SUMMARY</h2>
+  <button mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+</div>
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="generatePdf('PORTRAIT')">
+    <mat-icon>picture_as_pdf</mat-icon>
+    <span>Generate PDF</span>
+  </button>
+  <button mat-menu-item (click)="loadTestPatientData()">
+    <mat-icon>person</mat-icon>
+    <span>Load Test Patient</span>
+  </button>
+  <button mat-menu-item (click)="openSearchDialog()">
+    <mat-icon>search</mat-icon>
+    <span>Search FHIR Bundle</span>
+  </button>
+</mat-menu>
+
+<form [formGroup]="patientForm">
+  <app-patient [parentForm]="patientForm"></app-patient>
+  <app-current-clinical-status [parentForm]="patientForm"></app-current-clinical-status>
+  <app-advanced-directives [parentForm]="patientForm"></app-advanced-directives>
+  <app-problems [parentForm]="patientForm"></app-problems>
+  <app-procedures [parentForm]="patientForm"></app-procedures>
+  <app-prescribed-medications [parentForm]="patientForm"></app-prescribed-medications>
+  <app-allergies-intolerance [parentForm]="patientForm"></app-allergies-intolerance>
+  <app-social-history [parentForm]="patientForm"></app-social-history>
+  <app-family-history [parentForm]="patientForm"></app-family-history>
+  <app-immunizations [parentForm]="patientForm"></app-immunizations>
+  <app-provider-source [parentForm]="patientForm"></app-provider-source>
+
+  <div class="button-container">
+    <!-- FHIR Recipient Select Field -->
+    <mat-form-field floatLabel="auto" class="recipient-select no-floating-label">
+      <mat-label>Send to</mat-label>
+      <mat-select placeholder="Send to" formControlName="fhirRecipient">
+        <mat-option value="" disabled>Select a recipient</mat-option>
+        <mat-option *ngFor="let option of recipientOptions" [value]="option.code">
+          {{ option.display }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="patientForm.get('fhirRecipient')?.hasError('required')">
+        FHIR Recipient is required.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Communication Request Button -->
+    <button
+      type="button"
+      class="BC-Gov-PrimaryButton"
+      (click)="onSubmit()"
+      [disabled]="isLoading">
+      Submit
+    </button>
+
+  </div>
+</form>
+
+<div *ngIf="isLoading" class="loading-overlay">
+  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+</div>

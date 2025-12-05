@@ -1,0 +1,64 @@
+/* Problems Panel Styling */
+.problems-panel {
+  margin-bottom: 0;
+}
+
+/* Problems Form Layout */
+.problem-form {
+  margin-top: 8px;
+}
+
+/* Problem Entry Layout */
+.problem-entry {
+  display: grid;
+  grid-template-columns: 1fr 200px 90px 90px 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Adjust Field Widths */
+.problem-entry mat-form-field {
+  width: 100%;
+}
+
+.problem-entry .problem-field {
+  //grid-column: span 2; /* Expands Problem field */
+  min-width: 150px;
+}
+
+.problem-entry .onset-date-field {
+  width: 160px; /* Increase Onset Date field by 30% */
+}
+
+.problem-entry .note-button,
+.problem-entry .active-checkbox {
+  min-width: 80px;
+}
+
+/* Reduce Delete Button Size */
+.problem-entry .delete-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+}
+
+.problem-entry > .note-button,
+.problem-entry > .active-checkbox {
+  position: relative;
+  top: -10px;
+}
+
+.problem-entry > .delete-button {
+  position: relative;
+  top: -15px;
+}
+
+/* Full-Width Note Field */
+.full-width-note {
+  grid-column: 1 / -1; /* Span the note field across all columns */
+  display: grid;
+}
+
+.note-button.no-note {
+  color: #424242; // dark grey color;
+}

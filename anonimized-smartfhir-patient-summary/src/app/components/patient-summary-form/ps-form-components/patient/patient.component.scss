@@ -1,0 +1,45 @@
+/* Patient Form Grid Layout */
+.patient-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Default: Three equal-width columns */
+  grid-gap: 8px; /* Space between fields */
+  margin-top: 8px; /* Add space between title and the first row of fields */
+
+  &.four-columns {
+    grid-template-columns: repeat(4, 1fr); /* Four equal-width columns */
+  }
+
+  &.full-width {
+    grid-template-columns: 1fr; /* Full-width row */
+  }
+}
+
+.address-layout {
+  display: grid;
+  grid-gap: 8px;
+  grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+
+  /* Row 1: Address line spans columns 1 & 2; City is column 3 */
+  .address-line {
+    grid-column: 1 / span 2; /* Takes two columns => 2fr total */
+  }
+  .city {
+    grid-column: 3;          /* One column => 1fr */
+  }
+
+  /* Row 2: Province, Postal Code, Country => columns 1, 2, 3 */
+  .province {
+    grid-column: 1;
+  }
+  .postal-code {
+    grid-column: 2;
+  }
+  .country {
+    grid-column: 3;
+  }
+}
+
+.patient-form.full-width.address-layout {
+  grid-template-columns: 1.1fr 0.9fr !important;
+}
+

@@ -1,0 +1,185 @@
+<mat-expansion-panel [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      PATIENT INFORMATION
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <!-- General Patient Information Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form">
+    <mat-form-field matTooltip="Enter the patient's last name">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" readonly/>
+      <mat-error *ngIf="isInvalid('lastName')">{{ getErrorMessage('lastName') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter the patient's first name">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" readonly/>
+      <mat-error *ngIf="isInvalid('firstName')">{{ getErrorMessage('firstName') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter name commonly used">
+      <mat-label>Name Used</mat-label>
+      <input matInput formControlName="nameUsed"/>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Select the patient's date of birth">
+      <mat-label>Date of Birth</mat-label>
+      <input matInput [matDatepicker]="dobPicker" formControlName="dob" readonly/>
+      <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+      <mat-datepicker #dobPicker></mat-datepicker>
+      <mat-error *ngIf="isInvalid('dob')">{{ getErrorMessage('dob') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Select the patient's sex">
+      <mat-label>Sex</mat-label>
+      <mat-select formControlName="gender">
+        <mat-option *ngFor="let option of genderOptions" [value]="option.code">
+          {{ option.display }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="isInvalid('gender')">{{ getErrorMessage('gender') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Select the patient's gender identity">
+      <mat-label>Gender Identity</mat-label>
+      <mat-select formControlName="genderIdentity">
+        <mat-option *ngFor="let option of genderOptions" [value]="option.code">
+          {{ option.display }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Contact Information Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form four-columns">
+    <mat-form-field matTooltip="Enter the patient's health number">
+      <mat-label>Personal Health Number</mat-label>
+      <input matInput formControlName="healthNumber"/>
+      <mat-error *ngIf="isInvalid('healthNumber')">{{ getErrorMessage('healthNumber') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter a valid Canadian cell phone number">
+      <mat-label>Cell Phone</mat-label>
+      <input matInput formControlName="cellPhone"/>
+      <mat-error *ngIf="isInvalid('cellPhone')">{{ getErrorMessage('cellPhone') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter the patient's home phone number">
+      <mat-label>Home Phone</mat-label>
+      <input matInput formControlName="homePhone"/>
+      <mat-error *ngIf="isInvalid('homePhone')">{{ getErrorMessage('homePhone') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter a valid email address">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email"/>
+      <mat-error *ngIf="isInvalid('email')">{{ getErrorMessage('email') }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Language and Interpreter Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form">
+    <mat-form-field matTooltip="Select the patient's preferred language">
+      <mat-label>Preferred Language</mat-label>
+      <input
+        type="text"
+        matInput
+        formControlName="preferredLanguage"
+        [matAutocomplete]="autoLanguage"
+      />
+      <mat-autocomplete #autoLanguage="matAutocomplete">
+        <mat-option *ngFor="let option of filteredLanguages" [value]="option.display">
+          {{ option.display }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <div matTooltip="Does the patient need an interpreter?">
+      <label>Interpreter Needed?</label>
+      <mat-radio-group formControlName="interpreterNeeded">
+        <mat-radio-button value="true">Yes</mat-radio-button>
+        <mat-radio-button value="false">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+
+  <!-- Address Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form address-layout">
+  <!-- Row 1: Address line spans 2 columns; City in 1 column -->
+    <mat-form-field class="address-line" matTooltip="Enter the patient's address line">
+      <mat-label>Address Line</mat-label>
+      <input matInput formControlName="addressLine"/>
+    </mat-form-field>
+
+    <mat-form-field class="city" matTooltip="Enter the patient's city">
+      <mat-label>City</mat-label>
+      <input matInput formControlName="city"/>
+    </mat-form-field>
+
+    <!-- Row 2: Province, Postal Code, Country each in its own column -->
+    <mat-form-field class="province" matTooltip="Enter the patient's province">
+      <mat-label>Province</mat-label>
+      <input matInput formControlName="state"/>
+    </mat-form-field>
+
+    <mat-form-field class="postal-code" matTooltip="Enter a valid Canadian postal code">
+      <mat-label>Postal Code</mat-label>
+      <input matInput formControlName="postalCode"/>
+    </mat-form-field>
+
+    <mat-form-field class="country" matTooltip="Enter the patient's country">
+      <mat-label>Country</mat-label>
+      <input matInput formControlName="country" readonly/>
+    </mat-form-field>
+  </div>
+
+
+  <!-- Family Contact Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form">
+    <mat-form-field matTooltip="Enter the family contact name">
+      <mat-label>Family Contact</mat-label>
+      <input matInput formControlName="familyContact"/>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Select the patient's relationship">
+      <mat-label>Relationship</mat-label>
+      <input
+        type="text"
+        matInput
+        formControlName="relationship"
+        [matAutocomplete]="autoRelationship"
+      />
+      <mat-autocomplete #autoRelationship="matAutocomplete">
+        <mat-option *ngFor="let option of filteredRelationships" [value]="option.code">
+          {{ option.display }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter the family phone number">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="familyPhone"/>
+      <mat-error *ngIf="isInvalid('familyPhone')">{{ getErrorMessage('familyPhone') }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Notes Section -->
+  <div [formGroup]="patientFormGroup" class="patient-form full-width">
+    <div class="note-field">
+      <label for="notes">Notes</label>
+
+      <mat-form-field appearance="fill" class="textarea-yellow"
+                      matTooltip="Add any additional notes">
+      <textarea
+        matInput
+        id="notes"
+        cdkTextareaAutosize
+        formControlName="notes"
+      ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+</mat-expansion-panel>

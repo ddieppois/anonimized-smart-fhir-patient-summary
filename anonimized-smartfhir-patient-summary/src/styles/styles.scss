@@ -1,0 +1,112 @@
+@use "@angular/material" as mat;
+
+@include mat.core();
+
+// Theme setup
+html {
+  font-size: 1.15em;
+  color-scheme: light;
+  font-family: 'BC Sans', sans-serif;
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: 'BC Sans',
+    density: 0
+  ));
+}
+
+body {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+// Global Expansion Panel Customizations
+:root {
+  @include mat.expansion-overrides((
+    actions-divider-color: #DDDDDD,
+    // Typography for header text
+    header-text-size: 16px,
+    header-text-weight: 700,
+    header-text-line-height: 18px,
+    header-text-tracking: 0.02em,
+    // Density and spacing
+    header-collapsed-state-height: 75px, // Header height when collapsed
+    header-expanded-state-height: 95px, // Header height when expanded
+    // Shape
+    container-shape: 4px // Rounded corners
+  ));
+
+  @include mat.form-field-overrides((
+    container-height: 40px,
+    container-vertical-padding: 8px,
+  ));
+}
+
+.che-toolbar .toolbar-bottom {
+  @include mat.toolbar-overrides((
+    container-background-color: #090808,
+  ));
+}
+
+.note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+  }
+
+  .textarea-yellow {
+    .mdc-text-field__input {
+      height: 40px;
+      box-sizing: border-box;
+      resize: none;
+    }
+  }
+}
+
+.note-field > label {
+  font-family: 'BC Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: #333333;
+}
+
+.note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Yellow Theme for Specific Sections
+.textarea-yellow {
+  @include mat.form-field-overrides((
+    filled-container-color: #FFF6E0,
+  ));
+}
+
+// Info Button Styling
+.info-button {
+  margin-left: 8px;
+}
+
+// Description Styling
+.description {
+  font-style: italic; // Emphasized text
+  padding: 4px 8px; // Space around the text
+  border-radius: 4px; // Rounded corners
+  font-size: 0.95rem;
+}
+
+.mat-form-field-appearance-fill .mat-input-element[readonly] {
+  color: #616161 !important;
+}
+
+input[readonly] {
+  color: #616161 !important;
+}
+

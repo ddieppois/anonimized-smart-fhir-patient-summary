@@ -1,0 +1,87 @@
+<mat-expansion-panel class="trustee-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      HEALTH RECORD TRUSTEE INFORMATION
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <!-- Trustee Form Layout -->
+  <div [formGroup]="trusteeFormGroup" class="trustee-form two-columns">
+    <!-- Name and Type of Organization -->
+    <mat-form-field
+      matTooltip="Enter the name of the trustee. Only letters, spaces, apostrophes, and hyphens are allowed.">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name"/>
+      <mat-error *ngIf="isInvalid('name')">{{ getErrorMessage('name') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Select the type of organization.">
+      <mat-label>Type of Organization</mat-label>
+      <mat-select formControlName="organizationType">
+        <mat-option value="hospital">Hospital</mat-option>
+        <mat-option value="clinic">Clinic</mat-option>
+        <mat-option value="pharmacy">Pharmacy</mat-option>
+        <mat-option value="governmentAgency">Government Agency</mat-option>
+        <mat-option value="other">Other</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Phone and Email -->
+    <mat-form-field matTooltip="Enter a valid phone number.">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone"/>
+      <mat-error *ngIf="isInvalid('phone')">{{ getErrorMessage('phone') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter a valid email address.">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email"/>
+      <mat-error *ngIf="isInvalid('email')">{{ getErrorMessage('email') }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Address Section -->
+  <div [formGroup]="trusteeFormGroup" class="trustee-form address-layout">
+    <!-- First Row: Address Line and City -->
+    <mat-form-field matTooltip="Enter the address line.">
+      <mat-label>Address Line</mat-label>
+      <input matInput formControlName="addressLine"/>
+      <mat-error *ngIf="isInvalid('addressLine')">{{ getErrorMessage('addressLine') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field matTooltip="Enter the city.">
+      <mat-label>City</mat-label>
+      <input matInput formControlName="city"/>
+      <mat-error *ngIf="isInvalid('city')">{{ getErrorMessage('city') }}</mat-error>
+    </mat-form-field>
+
+    <!-- Second Row: State, Postal Code, and Country -->
+    <div class="second-row">
+      <mat-form-field matTooltip="Enter the province or state.">
+        <mat-label>Province/State</mat-label>
+        <input matInput formControlName="state"/>
+        <mat-error *ngIf="isInvalid('state')">{{ getErrorMessage('state') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field matTooltip="Enter a valid Canadian postal code.">
+        <mat-label>Postal Code</mat-label>
+        <input matInput formControlName="postalCode"/>
+        <mat-error *ngIf="isInvalid('postalCode')">{{ getErrorMessage('postalCode') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field matTooltip="Enter the country.">
+        <mat-label>Country</mat-label>
+        <input matInput formControlName="country"/>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Notes Section -->
+  <div [formGroup]="trusteeFormGroup" class="trustee-form full-width">
+    <!-- Notes Field with Yellow Styling -->
+    <mat-form-field class="textarea-yellow" appearance="fill" matTooltip="Add any additional notes.">
+      <mat-label>Notes</mat-label>
+      <textarea matInput cdkTextareaAutosize formControlName="note"></textarea>
+    </mat-form-field>
+  </div>
+</mat-expansion-panel>

@@ -1,0 +1,16 @@
+<!-- Floating Action Button -->
+<button mat-fab (click)="openPatientIdDialog()" class="patient-id-fab" matTooltip="Load local patient">
+  <mat-icon>edit</mat-icon>
+</button>
+
+<!-- Dialog for entering Patient ID -->
+<div *ngIf="showDialog" class="patient-id-dialog">
+  <mat-form-field>
+    <mat-label>Enter Patient ID</mat-label>
+    <input matInput [(ngModel)]="patientId">
+  </mat-form-field>
+  <div class="dialog-actions">
+    <button mat-button (click)="confirmPatientId()">OK</button>
+    <button mat-button (click)="closeDialog()">Cancel</button>
+  </div>
+</div>

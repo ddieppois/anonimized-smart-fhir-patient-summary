@@ -1,0 +1,33 @@
+// Trustee Form: General Grid Layout
+.trustee-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // Three equal-width columns by default
+  grid-gap: 8px; // Space between fields
+  margin-top: 8px; // Space above the form
+
+  // Two-Column Layout: For fields like Name, Type, Phone, and Email
+  &.two-columns {
+    grid-template-columns: repeat(2, 1fr); // Two equal-width columns
+  }
+
+  // Address Section Layout
+  &.address-layout {
+    grid-template-columns: 2fr 1fr; // Wider column for Address Line, smaller for City
+    grid-gap: 8px; // Consistent spacing
+
+    // Second Row: Province, Postal Code, and Country
+    .second-row {
+      grid-column: span 3; // Full-width for the row
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); // Three equal-width columns
+      grid-gap: 8px; // Consistent spacing
+      margin-top: 8px; // Space above the second row
+    }
+  }
+
+  // Full-Width Layout: For sections like Notes
+  &.full-width {
+    grid-column: span 3; // Full-width for the section
+    grid-template-columns: 1fr; // Single full-width column
+  }
+}

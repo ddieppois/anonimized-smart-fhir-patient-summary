@@ -1,0 +1,7 @@
+/* Clinical Status Form Grid Layout */
+.clinical-status-form {
+  display: grid;
+  grid-template-columns: 1fr; // Single column layout
+  gap: 8px; // Space between fields
+  margin-top: 8px; // Space above the form
+}

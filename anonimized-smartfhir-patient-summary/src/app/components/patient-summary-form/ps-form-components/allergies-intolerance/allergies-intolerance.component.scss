@@ -1,0 +1,43 @@
+/* Allergies Panel */
+.allergies-panel {
+  margin-bottom: 0; /* Remove bottom margin to eliminate gap between sections */
+}
+
+/* Allergies Form Layout */
+.allergies-form {
+  margin-top: 16px; /* Add space between title and the first row of fields */
+}
+
+.allergy-entry {
+  display: grid;
+  /* Four columns:
+     1) Allergen: 1fr
+     2) Reaction: 1fr
+     3) Date Identified: fixed 200px
+     4) Delete Button: auto (shrink to fit)
+  */
+  grid-template-columns: 1fr 1fr 200px auto;
+  gap: 8px;              /* Space between fields */
+  align-items: center;    /* Vertically center items */
+}
+
+/* Make mat-form-field fill the entire grid cell */
+.allergy-entry mat-form-field {
+  width: 100%;
+}
+
+/* Force Date Identified to remain 200px wide */
+.allergy-entry .date-identified-field {
+  min-width: 160px;
+  max-width: 160px;
+}
+
+/* Add spacing above the "Add Allergy" button */
+.add-allergy-button {
+  margin-top: 16px;
+}
+
+.allergy-entry > .delete-button {
+  position: relative;
+  top: -10px;
+}

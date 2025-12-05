@@ -1,0 +1,20 @@
+<mat-toolbar class="che-toolbar" color="primary">
+
+  <!-- Row 1 -->
+  <mat-toolbar-row class="toolbar-top">
+    <img src="assets/BC-logo.png" alt="BC Logo" class="logo"/>
+    <span class="title">Connected Health Experience</span>
+  </mat-toolbar-row>
+
+  <!-- Row 2 -->
+  <mat-toolbar-row class="toolbar-bottom">
+    <span class="patient-name">{{ patientFullName | uppercase }}</span>
+    <div class="info-container">
+      <span class="info">PHN: {{ patientPhn }}</span>
+      <span class="info">Age: {{ age }} yrs</span>
+      <span class="info">DOB: {{ dob | date:'yyyy-MM-dd' }}</span>
+      <span class="info">Gender: {{ gender }}</span>
+    </div>
+  </mat-toolbar-row>
+
+</mat-toolbar>

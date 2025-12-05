@@ -1,0 +1,57 @@
+/* Immunizations Panel */
+.immunizations-panel {
+  margin-bottom: 0; /* Remove bottom margin */
+}
+
+/* Immunizations Form Layout */
+.immunizations-form {
+  margin-top: 8px;
+}
+
+/* Immunization Entry Layout */
+.immunization-entry {
+  display: grid;
+  /* Three columns:
+     1) Agent: flexible (1fr)
+     2) Date Administered: fixed at 200px
+     3) Delete Button: auto-sized
+  */
+  grid-template-columns: 1fr 170px auto;
+  gap: 8px; /* Adjust gap as needed */
+  align-items: center;
+}
+
+/* Ensure each mat-form-field fills its grid cell */
+.immunization-entry mat-form-field {
+  width: 100%;
+}
+
+/* Force Date Administered to remain fixed at 200px */
+.immunization-entry .date-administered-field {
+  width: 170px;
+}
+
+/* Delete Button Styling */
+.immunization-entry button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin: 0 !important;
+}
+
+.immunization-entry > .delete-button {
+  position: relative;
+  top: -15px;
+}
+
+/* Full-width Note Field Spanning All Columns */
+.note-field.full-width {
+  grid-column: 1 / -1;
+  display: grid;
+  margin-top: 8px;
+}
+
+/* Add Immunization Button Styling */
+.add-immunization-button {
+  margin-top: 8px;
+}

@@ -1,0 +1,66 @@
+<mat-expansion-panel class="immunizations-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      IMMUNIZATIONS
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="immunizationsFormGroup" class="immunizations-form">
+    <div formArrayName="immunizations">
+      <div
+        *ngFor="let immunization of immunizationsFormArray.controls; let i = index"
+        [formGroupName]="i"
+        class="immunization-entry"
+      >
+        <!-- Agent Field -->
+        <mat-form-field matTooltip="Enter the immunization agent.">
+          <mat-label>Agent</mat-label>
+          <input matInput formControlName="agent" />
+          <mat-error *ngIf="immunization.get('agent')?.invalid">Agent is required.</mat-error>
+        </mat-form-field>
+
+        <!-- Date Administered Field -->
+        <mat-form-field matTooltip="Enter the date the immunization was administered."
+                        class="date-administered-field">
+          <mat-label>Date Administered</mat-label>
+          <input matInput [matDatepicker]="dateAdministeredPicker" formControlName="dateAdministered" />
+          <mat-datepicker-toggle matSuffix [for]="dateAdministeredPicker"></mat-datepicker-toggle>
+          <mat-datepicker #dateAdministeredPicker></mat-datepicker>
+          <mat-error *ngIf="immunization.get('dateAdministered')?.invalid">Date Administered is required.</mat-error>
+        </mat-form-field>
+
+        <!-- Remove Button (Only for Editable Immunizations) -->
+        <button *ngIf="!immunization.get('immunizationId')?.value"
+                mat-icon-button color="warn" type="button"
+                (click)="removeImmunization(i)"
+                matTooltip="Remove this immunization entry."
+                class="delete-button">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Immunization Notes -->
+    <div class="note-field full-width-note">
+      <label for="immunization-notes">Notes</label>
+
+      <mat-form-field
+        appearance="fill"
+        class="textarea-yellow"
+        matTooltip="Add any additional notes about immunizations.">
+    <textarea
+      matInput
+      id="immunization-notes"
+      cdkTextareaAutosize
+      formControlName="note">
+    </textarea>
+      </mat-form-field>
+    </div>
+
+    <!-- Add Immunization Button -->
+    <button mat-raised-button type="button" (click)="addImmunization()" class="add-immunization-button"
+            matTooltip="Add a new immunization entry.">
+      Add an Immunization Entry
+    </button>
+  </div>
+</mat-expansion-panel>

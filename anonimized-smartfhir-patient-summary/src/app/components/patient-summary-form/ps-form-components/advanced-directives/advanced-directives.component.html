@@ -1,0 +1,31 @@
+<mat-expansion-panel class="advanced-directives-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      ADVANCED DIRECTIVES
+      <button mat-icon-button class="info-button" type="button" (click)="toggleAdvancedDirectivesDescription($event)">
+        <mat-icon>info</mat-icon>
+      </button>
+    </mat-panel-title>
+    <mat-panel-description *ngIf="showAdvancedDirectivesDescription" class="description">
+      A narrative description of patient's advance directives (provision for healthcare decisions if a person is unable
+      to make those decisions).
+      Can include level of intervention and goals of care.
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="advancedDirectivesFormGroup" class="advanced-directives-form">
+    <!-- Notes Field with Yellow Styling -->
+    <div class="note-field">
+      <label for="notes">Notes</label>
+
+      <mat-form-field appearance="fill" class="textarea-yellow">
+      <textarea
+        matInput
+        id="notes"
+        cdkTextareaAutosize
+        formControlName="note"
+      ></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+</mat-expansion-panel>

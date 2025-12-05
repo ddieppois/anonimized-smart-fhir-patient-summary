@@ -1,0 +1,181 @@
+<mat-expansion-panel class="medications-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      PRESCRIBED MEDICATIONS FROM EMR (PLEASE VALIDATE WITH PATIENT)
+
+      <!-- Info Button for Toggle -->
+      <button mat-icon-button class="info-button" type="button" (click)="toggleMedicationInfo($event)">
+        <mat-icon>info</mat-icon>
+      </button>
+    </mat-panel-title>
+
+    <!-- Toggled Description -->
+    <mat-panel-description *ngIf="showMedicationInfo" class="description">
+      Current Medications are medications either without end date or future end-dated.<br>
+      Past Medications are medications with end date prior to Patient Summary date.
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="medicationsFormGroup" class="medications-form">
+
+    <!-- Current Medications Section -->
+    <div *ngIf="currentMedications.length > 0">
+      <h3 class="section-title">Current Medications</h3>
+
+      <!-- Header row for current medications -->
+      <div class="medication-header">
+        <div class="medication-field">Medication Name</div>
+        <div class="dose-field">Dose</div>
+        <div class="unit-field">Unit</div>
+        <div class="route-field">Route</div>
+        <div class="frequency-field">Frequency</div>
+        <div class="prn-field">PRN?</div>
+        <div class="indication-field">Indication</div>
+        <div class="start-date">Start Date</div>
+        <div class="end-date">End Date</div>
+        <div class="delete-column"></div>
+      </div>
+
+      <div formArrayName="medications">
+        <div *ngFor="let medication of currentMedications let i = index" [formGroupName]="medicationIndex(medication)"
+             class="medication-entry">
+          <!-- Medication Entry Fields without internal labels -->
+          <mat-form-field matTooltip="Enter the medication name." class="medication-field">
+            <input matInput formControlName="medication" placeholder="" (input)="onMedicationNameInput($event, i)"/>
+            <mat-error *ngIf="medication.get('medication')?.invalid">Medication is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the dose (numbers only)." class="dose-field">
+            <input matInput formControlName="dose" placeholder=""/>
+            <mat-error *ngIf="medication.get('dose')?.invalid">Dose must be a number.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the unit (e.g., mg, ml)." class="unit-field">
+            <input matInput formControlName="unit" placeholder="" (input)="onUnitInput($event, i)"/>
+            <mat-error *ngIf="medication.get('unit')?.invalid">Unit is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the route of administration." class="route-field">
+            <input matInput formControlName="route" placeholder="" (input)="onRouteInput($event, i)"/>
+            <mat-error *ngIf="medication.get('route')?.invalid && medication.get('route')?.touched">
+              Route is required.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the frequency." class="frequency-field">
+            <input matInput formControlName="frequency" placeholder=""/>
+            <mat-error *ngIf="medication.get('frequency')?.invalid">Frequency is required.</mat-error>
+          </mat-form-field>
+
+          <!-- PRN Checkbox without label -->
+          <mat-checkbox formControlName="prn" matTooltip="Check if PRN (as needed)."></mat-checkbox>
+
+          <mat-form-field matTooltip="Enter the indication." class="indication-field">
+            <input matInput formControlName="indication" placeholder=""/>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the start date." class="start-date">
+            <input matInput [matDatepicker]="startDatePicker" formControlName="startDate" placeholder=""/>
+            <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #startDatePicker></mat-datepicker>
+            <mat-error *ngIf="medication.get('startDate')?.invalid">Start Date is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the end date." class="end-date">
+            <input matInput [matDatepicker]="endDatePicker" formControlName="endDate" placeholder=""/>
+            <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #endDatePicker></mat-datepicker>
+          </mat-form-field>
+
+          <button mat-icon-button color="warn" type="button" (click)="removeMedication(medicationIndex(medication))"
+                  matTooltip="Remove this medication." class="delete-button">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Meds Blister Packed Checkbox placed with current medications -->
+      <mat-checkbox formControlName="blisterPack" matTooltip="Check if medications are blister packed.">
+        Meds Blister Packed
+      </mat-checkbox>
+    </div>
+
+    <!-- Divider/Sub-Title Between Sections -->
+    <div *ngIf="currentMedications.length > 0 && pastMedications.length > 0" class="divider">
+      <hr>
+      <h3 class="section-title">Past Medications</h3>
+    </div>
+
+    <!-- Past Medications Section -->
+    <div *ngIf="pastMedications.length > 0">
+      <div formArrayName="medications">
+        <div *ngFor="let medication of pastMedications let i = index" [formGroupName]="medicationIndex(medication)"
+             class="medication-entry">
+          <!-- Past Medication Entry Fields (same as current) -->
+          <mat-form-field matTooltip="Enter the medication name." class="medication-field">
+            <input matInput formControlName="medication" placeholder="" (input)="onMedicationNameInput($event, i)"/>
+            <mat-error *ngIf="medication.get('medication')?.invalid">Medication is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the dose (numbers only)." class="dose-field">
+            <input matInput formControlName="dose" placeholder=""/>
+            <mat-error *ngIf="medication.get('dose')?.invalid">Dose must be a number.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the unit (e.g., mg, ml)." class="unit-field">
+            <input matInput formControlName="unit" placeholder="" (input)="onUnitInput($event, i)"/>
+            <mat-error *ngIf="medication.get('unit')?.invalid">Unit is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the route of administration." class="route-field">
+            <input matInput formControlName="route" placeholder="" (input)="onRouteInput($event, i)"/>
+            <mat-error *ngIf="medication.get('route')?.invalid && medication.get('route')?.touched">
+              Route is required.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the frequency." class="frequency-field">
+            <input matInput formControlName="frequency" placeholder=""/>
+            <mat-error *ngIf="medication.get('frequency')?.invalid">Frequency is required.</mat-error>
+          </mat-form-field>
+
+          <mat-checkbox formControlName="prn" matTooltip="Check if PRN (as needed)."></mat-checkbox>
+
+          <mat-form-field matTooltip="Enter the indication." class="indication-field">
+            <input matInput formControlName="indication" placeholder=""/>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the start date." class="start-date">
+            <input matInput [matDatepicker]="startDatePickerPast" formControlName="startDate" placeholder=""/>
+            <mat-datepicker-toggle matSuffix [for]="startDatePickerPast"></mat-datepicker-toggle>
+            <mat-datepicker #startDatePickerPast></mat-datepicker>
+            <mat-error *ngIf="medication.get('startDate')?.invalid">Start Date is required.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field matTooltip="Enter the end date." class="end-date">
+            <input matInput [matDatepicker]="endDatePickerPast" formControlName="endDate" placeholder=""/>
+            <mat-datepicker-toggle matSuffix [for]="endDatePickerPast"></mat-datepicker-toggle>
+            <mat-datepicker #endDatePickerPast></mat-datepicker>
+          </mat-form-field>
+
+          <button mat-icon-button color="warn" type="button" (click)="removeMedication(medicationIndex(medication))"
+                  matTooltip="Remove this medication." class="delete-button">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-width Note Field -->
+    <mat-form-field class="note-field full-width textarea-yellow"
+                    matTooltip="Add any additional notes.">
+      <textarea matInput cdkTextareaAutosize formControlName="note" placeholder="Notes"></textarea>
+    </mat-form-field>
+
+    <!-- Add Medication Button -->
+    <button mat-raised-button type="button" (click)="addMedication()" class="add-medication-button"
+            matTooltip="Add a new medication.">
+      Add a Medication Entry
+    </button>
+  </div>
+</mat-expansion-panel>

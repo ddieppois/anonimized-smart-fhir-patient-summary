@@ -1,0 +1,16 @@
+/* Family History Panel */
+.family-history-panel {
+  margin-bottom: 0; /* Remove bottom margin to eliminate gap between sections */
+}
+
+/* Family History Form Layout */
+.family-history-form {
+  margin-top: 8px; /* Add space between title and the first row of fields */
+}
+
+/* Note Field Styling */
+.note-field.full-width {
+  grid-column: 1 / -1; /* Span the note field across all columns */
+  display: grid;
+}
+

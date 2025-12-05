@@ -1,0 +1,48 @@
+<mat-expansion-panel class="allergies-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      ALLERGIES & INTOLERANCES
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="allergiesFormGroup" class="allergies-form">
+    <div formArrayName="allergies">
+      <div *ngFor="let allergy of allergiesFormArray.controls; let i = index" [formGroupName]="i" class="allergy-entry">
+
+        <!-- Allergen Field -->
+        <mat-form-field matTooltip="Enter the allergen.">
+          <mat-label>Allergen</mat-label>
+          <input matInput formControlName="allergen"/>
+          <mat-error *ngIf="allergy.get('allergen')?.invalid">Allergen is required.</mat-error>
+        </mat-form-field>
+
+        <!-- Reaction Field -->
+        <mat-form-field matTooltip="Enter the reaction caused by the allergen (optional).">
+          <mat-label>Reaction</mat-label>
+          <input matInput formControlName="reaction"/>
+        </mat-form-field>
+
+        <!-- Date Identified Field -->
+        <mat-form-field matTooltip="Enter the date the allergy was identified."
+                        class="date-identified-field">
+          <mat-label>Date Identified</mat-label>
+          <input matInput [matDatepicker]="dateIdentifiedPicker" formControlName="dateIdentified"/>
+          <mat-datepicker-toggle matSuffix [for]="dateIdentifiedPicker"></mat-datepicker-toggle>
+          <mat-datepicker #dateIdentifiedPicker></mat-datepicker>
+          <mat-error *ngIf="allergy.get('dateIdentified')?.invalid">Date Identified is required.</mat-error>
+        </mat-form-field>
+
+        <!-- Delete Button -->
+        <button mat-icon-button color="warn" type="button" (click)="removeAllergy(i)"
+                matTooltip="Remove this allergy entry." class="delete-button">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <button mat-raised-button type="button" (click)="addAllergy()" class="add-allergy-button"
+            matTooltip="Add a new allergy entry.">
+      Add an Allergy & Intolerance Entry
+    </button>
+  </div>
+</mat-expansion-panel>

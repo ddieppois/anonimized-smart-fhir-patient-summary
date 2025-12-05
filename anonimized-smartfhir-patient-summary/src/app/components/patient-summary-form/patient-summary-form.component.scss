@@ -1,0 +1,117 @@
+/************************************
+ * BC-Gov Primary Button Styling
+ ************************************/
+.BC-Gov-PrimaryButton {
+  background-color: #003366;
+  border: none;
+  border-radius: 4px;
+  color: white;
+
+  /* Increase height from 56px to 60px */
+  height: 60px;
+  line-height: 60px;
+
+  /* Adjust horizontal padding as desired */
+  padding: 0 32px;
+
+  /* Use flex so text is vertically centered */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  font-family: 'BCSans', 'Noto Sans', Verdana, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  /* Hover & Active States */
+  &:hover {
+    text-decoration: underline;
+    opacity: 0.80;
+  }
+  &:active {
+    opacity: 1;
+  }
+  &:focus {
+    outline: 4px solid #3B99FC;
+    outline-offset: 1px;
+  }
+}
+
+/************************************
+ * Container for the mat-select & button
+ ************************************/
+.button-container {
+  margin-top: 24px;        /* Gap from the previous section */
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;  /* Align the top edges */
+  gap: 16px;               /* Space between the select and button */
+
+  .recipient-select {
+    margin: 0 !important;
+
+    /* Force the mat-form-field to 60px tall to match the increased button size */
+    .mat-form-field-flex {
+      height: 60px !important;
+      /* Remove or comment out 'align-items: center' if you want top alignment */
+      /* align-items: center; */
+    }
+
+    .mat-select-placeholder {
+      display: flex;
+      align-items: center;
+      line-height: 60px;
+    }
+  }
+}
+
+.no-floating-label .mat-form-field-label-wrapper {
+  display: none !important;
+}
+
+/************************************
+ * Loading Overlay
+ ************************************/
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/************************************
+ * Snack Bar Styles
+ ************************************/
+.snack-bar-success {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.snack-bar-error {
+  background-color: #f44336;
+  color: #fff;
+}
+
+.form-title-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid #ccc;
+}
+
+.form-title-row .form-title {
+  flex: 1;      /* take up all remaining space */
+  margin: 0;    /* remove default h2 margin */
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+

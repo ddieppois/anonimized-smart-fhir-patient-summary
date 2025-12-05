@@ -1,0 +1,126 @@
+{
+  "resourceType": "Bundle",
+  "id": "61413294-a76c-4653-90c5-4f3180bee573",
+  "meta": {
+    "lastUpdated": "2024-12-12T16:59:23.553-05:00"
+  },
+  "type": "searchset",
+  "total": 2,
+  "link": [
+    {
+      "relation": "self",
+      "url": "https://apps-health.kai-oscar.com/kaiemr/api/fhir/r4/clinic/AllergyIntolerance?patient.id=44"
+    }
+  ],
+  "entry": [
+    {
+      "fullUrl": "https://apps-health.kai-oscar.com/kaiemr/api/fhir/r4/clinic/AllergyIntolerance/96",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "96",
+        "extension": [
+          {
+            "url": "https://apps.health/AllergyIntolerance/onset-start-date",
+            "valueDateTime": "2022-04-01T00:00:00-04:00"
+          },
+          {
+            "url": "https://apps.health/AllergyIntolerance/life-stage",
+            "valueString": "Newborn"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/ValueSet/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "type": "allergy",
+        "code": {
+          "coding": [
+            {
+              "code": "Brand Name",
+              "display": "Brand Name"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/44"
+        },
+        "onsetString": "Gradual",
+        "recordedDate": "2022-04-22T00:00:00-04:00",
+        "recorder": {
+          "reference": "Practitioner/41"
+        },
+        "note": [
+          {
+            "text": "AK-PENTOLATE"
+          }
+        ],
+        "reaction": [
+          {
+            "severity": "mild"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://apps-health.kai-oscar.com/kaiemr/api/fhir/r4/clinic/AllergyIntolerance/106",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "106",
+        "extension": [
+          {
+            "url": "https://apps.health/AllergyIntolerance/onset-start-date",
+            "valueDateTime": "2024-12-04T00:00:00-05:00"
+          },
+          {
+            "url": "https://apps.health/AllergyIntolerance/life-stage",
+            "valueString": "Adult"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/ValueSet/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "type": "allergy",
+        "code": {
+          "coding": [
+            {
+              "code": "Unknown",
+              "display": "Unknown"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/44"
+        },
+        "onsetString": "Slow",
+        "recordedDate": "2024-12-12T00:00:00-05:00",
+        "recorder": {
+          "reference": "Practitioner/84"
+        },
+        "note": [
+          {
+            "text": "NKDA"
+          }
+        ],
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Allergy reaction test"
+              }
+            ],
+            "severity": "moderate"
+          }
+        ]
+      }
+    }
+  ]
+}

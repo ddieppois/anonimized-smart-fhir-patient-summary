@@ -1,0 +1,116 @@
+.medications-panel {
+  margin-bottom: 0;
+}
+
+.medications-form {
+  margin-top: 8px;
+}
+
+/* Same grid on header & rows */
+.medication-header,
+.medication-entry {
+  display: grid;
+  /* Example columns:
+     1) Medication: 1.5fr
+     2) Dose: 0.2fr
+     3) Unit: 0.2fr
+     4) Route: 0.3fr
+     5) Frequency: 0.25fr
+     6) PRN?: 0.2fr
+     7) Indication: 0.3fr
+     8) Start Date: 160px
+     9) End Date: 160px
+     10) Delete: auto
+  */
+  grid-template-columns:
+    1.5fr /* Medication */
+    0.2fr /* Dose */
+    0.2fr /* Unit */
+    0.3fr /* Route */
+    0.3fr /* Frequency */
+    0.2fr /* PRN? */
+    0.3fr /* Indication */
+    160px /* Start Date */
+    160px /* End Date */
+    auto /* Delete button */;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Header row text alignment & bold */
+.medication-header > div {
+  text-align: left;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Make mat-form-field fill its cell and remove extra spacing */
+.medication-entry mat-form-field {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  .mat-form-field-flex {
+    padding: 0 !important;
+  }
+}
+
+/* Center the checkbox column */
+.medication-entry mat-checkbox {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  margin: 0 !important;
+}
+
+/* Minimal button size */
+.medication-entry button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin: 0 !important;
+}
+
+/* Date fields can have a min-width if needed */
+.medication-entry .start-date,
+.medication-entry .end-date {
+  min-width: 140px;
+}
+
+/* Divider styling */
+.divider {
+  margin: 8px 0;
+  text-align: left;
+
+  hr {
+    margin: 8px 0;
+  }
+}
+
+/* Full-width note field spanning all columns */
+.note-field.full-width {
+  grid-column: 1 / -1;
+  display: grid;
+}
+
+/* Add Medication Button */
+.add-medication-button {
+  margin-top: 8px;
+}
+
+.section-title {
+  display: block;
+  font-size:   16px;
+  line-height: 18px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Center & lift the delete icon in its column */
+.medication-entry > .delete-button {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  position: relative;
+  top: -15px;
+}

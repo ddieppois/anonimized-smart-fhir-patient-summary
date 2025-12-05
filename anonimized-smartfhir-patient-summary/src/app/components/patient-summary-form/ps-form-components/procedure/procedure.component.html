@@ -1,0 +1,73 @@
+<mat-expansion-panel class="procedures-panel" [expanded]="true">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="panel-title">
+      PROCEDURES
+      <button mat-icon-button class="info-button" type="button" (click)="toggleProcedureInfo($event)"
+              matTooltip="Click for more information about procedures.">
+        <mat-icon>info</mat-icon>
+      </button>
+    </mat-panel-title>
+    <mat-panel-description *ngIf="showProcedureInfo" class="description">
+      A description of the patient's past procedures pertinent to the summary. Can include the name of the specialist
+      who performed the procedure in the free text section.
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div [formGroup]="proceduresFormGroup" class="procedure-form">
+    <div formArrayName="procedures">
+      <div *ngFor="let procedure of procedureFormArray.controls; let i = index" [formGroupName]="i"
+           class="procedure-entry">
+
+        <mat-form-field matTooltip="Enter the procedure performed." class="procedure-field">
+          <mat-label>Procedure</mat-label>
+          <input matInput formControlName="procedure"/>
+          <mat-error *ngIf="procedure.get('procedure')?.invalid">Procedure is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field matTooltip="Enter the date the procedure was performed." class="date-performed-field">
+          <mat-label>Date Performed</mat-label>
+          <input matInput [matDatepicker]="procedureDatePicker" formControlName="datePerformed"/>
+          <mat-datepicker-toggle matSuffix [for]="procedureDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #procedureDatePicker></mat-datepicker>
+          <mat-error *ngIf="procedure.get('datePerformed')?.invalid">Date Performed is required.</mat-error>
+        </mat-form-field>
+
+        <button
+          mat-button
+          type="button"
+          (click)="toggleNoteVisibility(i)"
+          [matTooltip]="getNoteTooltip(procedure)"
+          class="note-button"
+          [ngClass]="{'no-note': !procedure.get('note')?.value}"
+        >
+          <mat-icon>add</mat-icon>
+          Note
+        </button>
+
+        <button mat-icon-button color="warn" type="button" (click)="removeProcedure(i)"
+                matTooltip="Remove this procedure entry." class="delete-button">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+        <div
+          *ngIf="noteVisible[i]"
+          class="note-field full-width-note">
+          <label for="problem-notes-{{i}}">Notes</label>
+          <mat-form-field appearance="fill" class="textarea-yellow"
+                          matTooltip="Add any additional notes about the procedure.">
+            <textarea
+              matInput
+              cdkTextareaAutosize
+              id="problem-notes-{{i}}"
+              formControlName="note">
+            </textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <button mat-raised-button type="button" (click)="addProcedure()" matTooltip="Add a new procedure entry.">
+      Add a Procedure Entry
+    </button>
+  </div>
+</mat-expansion-panel>
